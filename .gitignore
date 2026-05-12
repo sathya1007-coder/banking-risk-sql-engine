@@ -1,0 +1,24 @@
+# Raw and processed datasets
+datasets/raw/
+datasets/processed/
+*.csv
+*.tsv
+*.parquet
+*.xlsx
+
+# Database exports
+*.dump
+*.backup
+*.sql.gz
+
+# BI temp/cache files
+*.tmp
+*.bak
+~$*
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+

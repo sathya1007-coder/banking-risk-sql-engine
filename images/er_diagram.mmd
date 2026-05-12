@@ -1,0 +1,46 @@
+erDiagram
+    DIM_CUSTOMER ||--o{ DIM_ACCOUNT : owns
+    DIM_CUSTOMER ||--o{ FACT_LOAN : borrows
+    DIM_CUSTOMER ||--o{ FACT_TRANSACTION : performs
+    DIM_CUSTOMER ||--|| CUSTOMER_RISK_PROFILE : scored_as
+    DIM_CUSTOMER ||--o{ FRAUD_ALERT : receives
+    DIM_ACCOUNT ||--o{ FACT_TRANSACTION : funds
+    DIM_MERCHANT ||--o{ FACT_TRANSACTION : accepts
+    FACT_TRANSACTION ||--o{ FRAUD_ALERT : triggers
+    FACT_TRANSACTION ||--o{ LARGE_TRANSACTION_AUDIT : logged_by
+    CUSTOMER_RISK_PROFILE ||--o{ RISK_SCORE_SNAPSHOT : snapshots
+
+    DIM_CUSTOMER {
+        bigint customer_key PK
+        text source_system
+        text source_customer_id
+        numeric annual_income
+        boolean prior_default_flag
+    }
+
+    FACT_LOAN {
+        bigint loan_key PK
+        bigint customer_key FK
+        numeric loan_amount
+        text loan_status
+        numeric exposure_at_default
+    }
+
+    FACT_TRANSACTION {
+        bigint transaction_key PK
+        bigint customer_key FK
+        bigint merchant_key FK
+        timestamp transaction_time
+        numeric amount
+        boolean is_fraud_label
+    }
+
+    FRAUD_ALERT {
+        bigint alert_id PK
+        bigint customer_key FK
+        bigint transaction_key FK
+        text alert_type
+        text severity
+        text alert_status
+    }
+

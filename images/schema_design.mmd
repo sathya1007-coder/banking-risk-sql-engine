@@ -1,0 +1,12 @@
+flowchart LR
+    A["Credit risk CSV"] --> C["Staging tables"]
+    B["Fraud transaction CSV"] --> C
+    C --> D["Data quality checks"]
+    D --> E["Conformed banking warehouse"]
+    E --> F["Risk scoring procedures"]
+    E --> G["Fraud detection rules"]
+    F --> H["Risk snapshots"]
+    G --> I["Fraud alert queue"]
+    H --> J["Executive and regulatory dashboards"]
+    I --> J
+
